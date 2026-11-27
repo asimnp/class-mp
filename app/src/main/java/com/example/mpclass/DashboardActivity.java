@@ -14,6 +14,7 @@ public class DashboardActivity extends AppCompatActivity {
     private TabLayout tabLayout;
     private ViewPager viewPager;
     private ViewpagerAdapter viewpagerAdapter;
+    private int[] iconList = {R.drawable.home, R.drawable.compass, R.drawable.bell, R.drawable.user};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +32,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         setViewPager();
         tabLayout.setupWithViewPager(viewPager);
+        setIcon();
     }
 
     private void initToolbar() {
@@ -47,5 +49,12 @@ public class DashboardActivity extends AppCompatActivity {
         viewpagerAdapter.addFragment(new NotificationsFragment(), "Notifications");
         viewpagerAdapter.addFragment(new ProfileFragment(), "Profile");
         viewPager.setAdapter(viewpagerAdapter);
+    }
+
+    private void setIcon() {
+        tabLayout.getTabAt(0).setIcon(iconList[0]);
+        tabLayout.getTabAt(1).setIcon(iconList[1]);
+        tabLayout.getTabAt(2).setIcon(iconList[2]);
+        tabLayout.getTabAt(3).setIcon(iconList[3]);
     }
 }
