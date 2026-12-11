@@ -45,7 +45,9 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
 //                Intent intent = new Intent(getActivity(), LoginActivity.class);
 //                startActivity(intent);
-                showDialog();
+//                showDialog();
+                CustomDialogFragment customDialogFragment = new CustomDialogFragment();
+                customDialogFragment.show(getActivity().getSupportFragmentManager(), "");
             }
         });
 
